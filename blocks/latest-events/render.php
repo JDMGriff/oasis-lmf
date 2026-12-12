@@ -14,6 +14,7 @@ $conference = get_posts([
 // Webinar ACF
 $blockTitle = get_field('main_title');
 $showLatestEvent = get_field('show_latest_event');
+$eventLinkText = get_field('event_link_text');
 $webinarCta = get_field('webinar_cta');
 $showLogomark = get_field('show_logomark');
 $hasWebinar = !empty($webinarCta['link']['url']);
@@ -81,10 +82,12 @@ $hasWebinar = !empty($webinarCta['link']['url']);
                             <p class="mb-4">
                                 <?php echo wp_trim_words(get_the_excerpt(), 25, '...'); ?>
                             </p>
-
-                            <a class="text-rm text-[var(--brand-red)] font-semibold" href="<?php the_permalink(); ?>">
-                                Register now
-                            </a>
+                            
+                            <?php if($eventLinkText): ?>
+                                <a class="text-rm text-[var(--brand-red)] font-semibold" href="<?php the_permalink(); ?>">
+                                    <?php echo $eventLinkText ?>
+                                </a>
+                            <?php endif; ?>
                         </div>
                     </article>
 

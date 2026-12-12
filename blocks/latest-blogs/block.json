@@ -3,7 +3,7 @@
     "apiVersion": 3,   
     "name": "pixelpress/latest-blogs",
     "title": "Latest Blogs",
-    "description": "Displays the most recent 4 blog posts",
+    "description": "Displays up to 4 selected blog posts, falling back to the latest posts",
     "category": "pixelpress-components",
     "icon": "cover-image",
     "keywords": [
@@ -13,6 +13,31 @@
     "acf": {
         "blockVersion": 3,
         "renderTemplate": "render.php",
+        "fields": [
+            {
+                "key": "field_latest_blogs_selected_posts",
+                "label": "Selected posts",
+                "name": "selected_posts",
+                "type": "relationship",
+                "instructions": "Choose up to 4 posts to feature. Leave empty to show the 4 latest posts.",
+                "post_type": [
+                    "post"
+                ],
+                "post_status": [
+                    "publish"
+                ],
+                "return_format": "id",
+                "multiple": 1,
+                "allow_null": 1,
+                "filters": [
+                    "search"
+                ],
+                "elements": [
+                    "featured_image"
+                ],
+                "max": 4
+            }
+        ],
         "hideFieldsInSidebar": true,
         "expandedEditorButtonText": "Edit Latest Blogs",
         "expandedEditorButtons": {
