@@ -1,6 +1,7 @@
 <?php
     $title = get_field('title');
     $showLatestBlogs = get_field('show_latest_blogs');
+    $selectedPosts = get_field('selected_posts');
 ?>
 <?php if($showLatestBlogs === true): ?>
 <section class="latest-blogs py-20 bg-[var(--off-white)]">
@@ -16,11 +17,29 @@
         </div>
         <!-- Blog Loop -->
         <?php
-        $latest_posts = new WP_Query([
+        $queryArgs = [
             'post_type'      => 'post',
             'posts_per_page' => 4,
             'post_status'    => 'publish',
-        ]);
+        ];
+
+        if (!empty($selectedPosts)) {
+            $selectedPostIds = array_map(
+                static function ($post) {
+                    return $post instanceof WP_Post ? $post->ID : (int) $post;
+                },
+                (array) $selectedPosts
+            );
+
+            $selectedPostIds = array_slice(array_filter($selectedPostIds), 0, 4);
+
+            if (!empty($selectedPostIds)) {
+                $queryArgs['post__in'] = $selectedPostIds;
+                $queryArgs['orderby'] = 'post__in';
+            }
+        }
+
+        $latest_posts = new WP_Query($queryArgs);
 
         if ($latest_posts->have_posts()) : ?>
 
