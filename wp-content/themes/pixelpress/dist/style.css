@@ -652,6 +652,9 @@ video {
 .min-h-\[575px\]{
   min-height: 575px;
 }
+.min-h-\[60vh\]{
+  min-height: 60vh;
+}
 .w-3{
   width: 0.75rem;
 }
@@ -673,6 +676,9 @@ video {
 }
 .min-w-0{
   min-width: 0px;
+}
+.max-w-2xl{
+  max-width: 42rem;
 }
 .max-w-3xl{
   max-width: 48rem;
@@ -925,6 +931,10 @@ video {
 .px-6{
   padding-left: 1.5rem;
   padding-right: 1.5rem;
+}
+.px-8{
+  padding-left: 2rem;
+  padding-right: 2rem;
 }
 .py-1{
   padding-top: 0.25rem;
@@ -2615,6 +2625,11 @@ button.logo-card {
 }
 .group:hover .group-hover\:text-\[var\(--brand-red\)\]{
   color: var(--brand-red);
+}
+@media (min-width: 640px){
+  .sm\:flex-row{
+    flex-direction: row;
+  }
 }
 @media (min-width: 768px){
   .md\:col-start-2{
